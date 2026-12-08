@@ -1,0 +1,431 @@
+:root {
+    color-scheme: light;
+    --ink: #1d2925;
+    --muted: #52615b;
+    --paper: #f4f7f4;
+    --surface: #ffffff;
+    --green: #164b38;
+    --green-dark: #103629;
+    --lime: #d7ed9b;
+    --line: #d7e0da;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 0;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--paper);
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 3px solid #e08b36;
+    outline-offset: 3px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: minmax(175px, 0.22fr) minmax(0, 1fr);
+    grid-template-rows: minmax(190px, auto) 1fr auto;
+    grid-template-areas:
+        "navigaatio otsikko"
+        "navigaatio main"
+        "navigaatio mainokset";
+    gap: 12px;
+    width: min(100%, 1500px);
+    min-height: 100vh;
+    margin-inline: auto;
+    padding: 12px;
+}
+
+.navigaatio {
+    grid-area: navigaatio;
+    padding: 22px 16px;
+    color: #fff;
+    background: var(--green-dark);
+    border-radius: 14px;
+}
+
+.brand {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.nav-otsikko {
+    margin: 0 0 12px;
+    color: #c8d8cf;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.navigaatio ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navigaatio a:not(.brand) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 10px;
+    color: #fff;
+    font-size: 0.92rem;
+    text-decoration: none;
+    border-radius: 9px;
+}
+
+.navigaatio a:not(.brand):hover {
+    color: var(--green-dark);
+    background: var(--lime);
+}
+
+.navigaatio i {
+    width: 18px;
+    text-align: center;
+}
+
+.otsikko {
+    position: relative;
+    display: flex;
+    align-items: center;
+    grid-area: otsikko;
+    min-height: 190px;
+    overflow: hidden;
+    padding: clamp(22px, 4vw, 48px);
+    color: #fff;
+    background-color: var(--green);
+    background-image:
+        linear-gradient(90deg, rgb(16 54 41 / 94%) 0%, rgb(16 54 41 / 65%) 55%, rgb(16 54 41 / 18%) 100%),
+        url("images/hero.svg");
+    background-position: center;
+    background-size: cover;
+    border-radius: 14px;
+}
+
+.hero-teksti {
+    max-width: 620px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #b6d77e;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.otsikko h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    line-height: 1.08;
+}
+
+.otsikko .hero-teksti > p:not(.eyebrow) {
+    max-width: 48ch;
+    margin: 12px 0 18px;
+    color: #edf4ef;
+}
+
+.hero-linkki {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 15px;
+    color: var(--green-dark);
+    background: var(--lime);
+    font-weight: 750;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.kortit {
+    display: grid;
+    grid-area: main;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(280px, auto));
+    grid-template-areas:
+        "kortti1 kortti2 kortti3 kortti4"
+        "kortti5 kortti6 kortti7 kortti8"
+        "kortti9 kortti10 kortti11 kortti12";
+    gap: 12px;
+    min-width: 0;
+}
+
+.kortti1 { grid-area: kortti1; }
+.kortti2 { grid-area: kortti2; }
+.kortti3 { grid-area: kortti3; }
+.kortti4 { grid-area: kortti4; }
+.kortti5 { grid-area: kortti5; }
+.kortti6 { grid-area: kortti6; }
+.kortti7 { grid-area: kortti7; }
+.kortti8 { grid-area: kortti8; }
+.kortti9 { grid-area: kortti9; }
+.kortti10 { grid-area: kortti10; }
+.kortti11 { grid-area: kortti11; }
+.kortti12 { grid-area: kortti12; }
+
+.kortti {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgb(22 75 56 / 6%);
+}
+
+.korttikuva {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.korttisisalto {
+    padding: 14px;
+}
+
+.kortti-numero {
+    margin: 0 0 6px;
+    color: var(--green);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.kortti h2,
+.mainos h2 {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    line-height: 1.2;
+}
+
+.kortti p:not(.kortti-numero) {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.mainokset {
+    display: grid;
+    grid-area: mainokset;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "mainos1 mainos2";
+    gap: 12px;
+}
+
+.mainos1 { grid-area: mainos1; }
+.mainos2 { grid-area: mainos2; }
+
+.mainos {
+    position: relative;
+    min-height: 170px;
+    overflow: hidden;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.mainos1 {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    background: var(--green-dark);
+}
+
+.mainos1 > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+}
+
+.mainos-teksti {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+}
+
+.mainos-teksti h2 {
+    color: #fff;
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+}
+
+.mainos-teksti p:last-child,
+.mainos2 > p:not(.eyebrow) {
+    margin: 8px 0 0;
+    line-height: 1.5;
+}
+
+.mainos2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    background: #e8f0e7;
+}
+
+.mainos2 a {
+    margin-top: 12px;
+    color: var(--green);
+    font-weight: 750;
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+    .container {
+        grid-template-columns: 145px minmax(0, 1fr);
+        grid-template-rows: minmax(160px, auto) 1fr auto;
+    }
+
+    .kortit {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(6, minmax(250px, auto));
+        grid-template-areas:
+            "kortti1 kortti2"
+            "kortti3 kortti4"
+            "kortti5 kortti6"
+            "kortti7 kortti8"
+            "kortti9 kortti10"
+            "kortti11 kortti12";
+    }
+}
+
+@media (max-width: 599px) {
+    .container {
+        grid-template-columns: 72px minmax(0, 1fr);
+        grid-template-rows: minmax(150px, auto) 1fr auto;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .navigaatio {
+        padding: 14px 3px;
+        border-radius: 10px;
+    }
+
+    .brand {
+        margin-bottom: 22px;
+        font-size: 0.62rem;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .nav-otsikko {
+        font-size: 0.58rem;
+        text-align: center;
+        letter-spacing: 0.05em;
+    }
+
+    .navigaatio ul {
+        gap: 7px;
+    }
+
+    .navigaatio a:not(.brand) {
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 2px;
+        font-size: 0.62rem;
+        text-align: center;
+    }
+
+    .navigaatio i {
+        font-size: 0.9rem;
+    }
+
+    .otsikko {
+        min-height: 150px;
+        padding: 12px;
+        border-radius: 10px;
+        background-position: 65% center;
+    }
+
+    .otsikko h1 {
+        font-size: clamp(1.35rem, 6vw, 1.8rem);
+    }
+
+    .otsikko .hero-teksti > p:not(.eyebrow) {
+        margin-block: 8px 12px;
+        font-size: 0.84rem;
+    }
+
+    .hero-linkki {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .kortit {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(12, minmax(225px, auto));
+        grid-template-areas:
+            "kortti1"
+            "kortti2"
+            "kortti3"
+            "kortti4"
+            "kortti5"
+            "kortti6"
+            "kortti7"
+            "kortti8"
+            "kortti9"
+            "kortti10"
+            "kortti11"
+            "kortti12";
+        gap: 9px;
+    }
+
+    .korttikuva {
+        height: 135px;
+    }
+
+    .korttisisalto {
+        padding: 12px;
+    }
+
+    .mainokset {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "mainos1"
+            "mainos2";
+        gap: 8px;
+    }
+
+    .mainos {
+        min-height: 145px;
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
