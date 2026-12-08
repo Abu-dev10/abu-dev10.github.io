@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Pysähdy hetkeksi suomalaisen luonnon äärelle.">
+  <title>Galleria — Luontopolku</title>
+  <script>
+    try {
+      if (localStorage.getItem("luontopolku-teema") === "tumma") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) {
+      // Teema toimii myös silloin, kun selaimen tallennustila ei ole käytössä.
+    }
+  </script>
+  <link rel="stylesheet" href="vendor/lightbox2/css/lightbox.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lightbox2/js/lightbox-plus-jquery.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Luontopolku, etusivu"><span class="brand-mark" aria-hidden="true">✳</span><span>luontopolku</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Avaa valikko</span><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Päänavigaatio">
+      <a href="index.html">Etusivu</a><a href="galleria.html" aria-current="page">Galleria</a><a href="peli.html">Metsäseikkailu</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Vaihda tummaan teemaan" title="Vaihda teemaa"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tumma tila</span></button>
+  </header>
+  <main id="sisalto" class="page-main">
+    <section class="page-heading section-wrap">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Hetkiä matkan varrelta</p>
+      <h1>Luonnon <em>pienet ihmeet.</em></h1>
+      <p class="hero-intro">Avaa kuva ja viivy hetki. Jokaisessa maisemassa on oma rauhansa.</p>
+    </section>
+    <section class="gallery-grid section-wrap" aria-label="Luontokuvagalleria">
+      <a class="gallery-card gallery-card-tall" href="assets/jarvi.svg" data-lightbox="luontopolku" data-alt="Tyyni järvi ja kaukaiset metsäiset vaarat aamuauringossa" data-title="Aamu järven rannalla">
+        <img src="assets/jarvi.svg" alt="" loading="lazy"><span class="gallery-caption"><span>01</span> Aamu järven rannalla</span>
+      </a>
+      <a class="gallery-card" href="assets/metsa.svg" data-lightbox="luontopolku" data-alt="Auringon valaisema polku halki vihreän metsän" data-title="Polku metsän siimeksessä">
+        <img src="assets/metsa.svg" alt="" loading="lazy"><span class="gallery-caption"><span>02</span> Metsän siimeksessä</span>
+      </a>
+      <a class="gallery-card" href="assets/kukkaniitty.svg" data-lightbox="luontopolku" data-alt="Kesäinen kukkaniitty sinisten ja keltaisten kukkien kirjomana" data-title="Kesän kukkaniitty">
+        <img src="assets/kukkaniitty.svg" alt="" loading="lazy"><span class="gallery-caption"><span>03</span> Kesän kukkaniitty</span>
+      </a>
+      <a class="gallery-card" href="assets/tunturi.svg" data-lightbox="luontopolku" data-alt="Kesäinen tunturimaisema ja avara taivas" data-title="Avaruutta tunturissa">
+        <img src="assets/tunturi.svg" alt="" loading="lazy"><span class="gallery-caption"><span>04</span> Avaruutta tunturissa</span>
+      </a>
+      <a class="gallery-card gallery-card-wide" href="assets/ilta.svg" data-lightbox="luontopolku" data-alt="Vaaleanpunainen ilta-aurinko laskee järven taakse" data-title="Hiljainen ilta">
+        <img src="assets/ilta.svg" alt="" loading="lazy"><span class="gallery-caption"><span>05</span> Hiljainen ilta</span>
+      </a>
+      <a class="gallery-card" href="assets/puro.svg" data-lightbox="luontopolku" data-alt="Kirkas puro virtaa sammalten ja kivien välissä" data-title="Puro metsän keskellä">
+        <img src="assets/puro.svg" alt="" loading="lazy"><span class="gallery-caption"><span>06</span> Puro metsän keskellä</span>
+      </a>
+    </section>
+    <p class="gallery-hint section-wrap">Vaihda kuvaa nuolinäppäimillä · sulje Esc-näppäimellä</p>
+  </main>
+  <footer class="site-footer"><a class="brand brand-small" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span>luontopolku</a><p>Tehty uteliaille kulkijoille <span aria-hidden="true">·</span> 2026</p></footer>
+</body>
+</html>

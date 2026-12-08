@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Lähde mukaan löytämään Suomen luonnon pieniä ihmeitä.">
+  <title>Luontopolku — Löydä oma reittisi</title>
+  <script>
+    try {
+      if (localStorage.getItem("luontopolku-teema") === "tumma") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) {
+      // Teema toimii myös silloin, kun selaimen tallennustila ei ole käytössä.
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Luontopolku, etusivu">
+      <span class="brand-mark" aria-hidden="true">✳</span><span>luontopolku</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Avaa valikko</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Päänavigaatio">
+      <a href="index.html" aria-current="page">Etusivu</a>
+      <a href="galleria.html">Galleria</a>
+      <a href="peli.html">Metsäseikkailu</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Vaihda tummaan teemaan" title="Vaihda teemaa">
+      <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tumma tila</span>
+    </button>
+  </header>
+
+  <main id="sisalto">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Pieniä retkiä, suuria löytöjä</p>
+        <h1 id="hero-title">Luonto tekee<br><em>hyvää.</em></h1>
+        <p class="hero-intro">Hengitä syvään, hidasta tahtia ja löydä oma polkusi. Seikkailu alkaa lähempää kuin arvaat.</p>
+        <a class="button button-dark" href="galleria.html">Lähde tutkimaan <span aria-hidden="true">↗</span></a>
+        <div class="hero-note"><span class="note-icon" aria-hidden="true">⌁</span><span>Retkeile rauhassa.<br><strong>Jätä vain jalanjäljet.</strong></span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="carousel" aria-roledescription="karuselli" aria-label="Luontokuvia">
+          <div class="carousel-track">
+            <figure class="carousel-slide is-active" aria-hidden="false">
+              <img src="assets/jarvi.svg" alt="Tyyni järvi ja kaukaiset metsäiset vaarat aamuauringossa">
+              <figcaption><span>01 / 03</span> Aamu järven rannalla</figcaption>
+            </figure>
+            <figure class="carousel-slide" aria-hidden="true">
+              <img src="assets/metsa.svg" alt="Auringon valaisema polku halki vihreän metsän">
+              <figcaption><span>02 / 03</span> Polku metsän siimeksessä</figcaption>
+            </figure>
+            <figure class="carousel-slide" aria-hidden="true">
+              <img src="assets/tunturi.svg" alt="Kesäinen tunturimaisema ja avara taivas">
+              <figcaption><span>03 / 03</span> Avaruutta tunturissa</figcaption>
+            </figure>
+          </div>
+          <div class="carousel-controls">
+            <span class="carousel-count" aria-live="polite">01 <span>/</span> 03</span>
+            <div class="carousel-buttons">
+              <button class="icon-button carousel-prev" type="button" aria-label="Edellinen kuva">←</button>
+              <button class="icon-button carousel-next" type="button" aria-label="Seuraava kuva">→</button>
+            </div>
+          </div>
+        </div>
+        <span class="visual-stamp" aria-hidden="true">100%<br>luonnossa</span>
+      </div>
+    </section>
+
+    <section class="intro-strip section-wrap">
+      <p class="eyebrow">Hyvää tekee jo lähteminen</p>
+      <p class="strip-copy">Polku ei kysy vauhtia. Se tarjoaa tilaa huomata, <em>mitä ympärillä jo on.</em></p>
+      <a class="text-link" href="peli.html">Kokeile metsäseikkailua <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand brand-small" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span>luontopolku</a><p>Tehty uteliaille kulkijoille <span aria-hidden="true">·</span> 2026</p></footer>
+</body>
+</html>
