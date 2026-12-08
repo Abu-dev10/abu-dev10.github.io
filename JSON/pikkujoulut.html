@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pikkujoulut – JSON-harjoitus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="ylatunniste">
+        <div class="ylatunniste-sisalto">
+            <a class="logo" href="index.html">JSON-harjoitus</a>
+            <nav aria-label="Päänavigaatio">
+                <ul>
+                    <li><a href="index.html">Etusivu</a></li>
+                    <li><a href="pikkujoulut.html" aria-current="page">Pikkujoulut</a></li>
+                    <li><a href="saa.html">Sää Helsingissä</a></li>
+                    <li><a href="tapahtumat.html">Malmitalon tapahtumat</a></li>
+                    <li><a href="liikennekamera.html">Liikennekamera</a></li>
+                    <li><a href="junat.html">Junat Helsingin ja Keravan välillä</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="esittely">
+            <p class="ylateksti">Paikallinen JSON-tiedosto</p>
+            <h1>Pikkujoulut</h1>
+            <p>Juhlan tiedot haetaan tämän sivuston omasta pikkujoulut.json-tiedostosta.</p>
+        </section>
+        <section class="kortti">
+            <h2>Juhlan tiedot</h2>
+            <p id="tila" class="tila" role="status">Ladataan tietoja…</p>
+            <div id="vastaus" aria-live="polite"></div>
+        </section>
+    </main>
+    <footer><p>Verkkosivustotekniikat · JSON-harjoitus</p></footer>
+    <script src="js/pikkujoulut.js"></script>
+</body>
+</html>

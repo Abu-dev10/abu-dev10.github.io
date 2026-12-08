@@ -1,0 +1,18 @@
+{
+  "teema": "Talvinen ilta",
+  "paiva": "2026-12-18",
+  "alkamisaika": "18:00",
+  "paikka": {
+    "nimi": "Kulttuuritalo",
+    "osoite": "Sturenkatu 4, Helsinki"
+  },
+  "osallistujamaara": 6,
+  "osallistujat": [
+    "Aino",
+    "Elias",
+    "Emilia",
+    "Leo",
+    "Noora",
+    "Onni"
+  ]
+}
