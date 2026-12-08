@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anna palautetta VoimaKeskuksen treenivinkeistä.">
+    <title>Palaute | VoimaKeskus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="palaute.css">
+</head>
+<body class="palaute-sivu">
+    <header class="palaute-ylapalkki">
+        <a class="palaute-logo" href="index.html">VoimaKeskus</a>
+        <a class="takaisin-linkki" href="index.html">← Takaisin harjoitusvinkkeihin</a>
+    </header>
+
+    <main class="palaute-sisalto">
+        <section class="lomake-kortti" aria-labelledby="sivun-otsikko">
+            <p class="palaute-eyebrow">AUTA MEITÄ KEHITTYMÄÄN</p>
+            <h1 id="sivun-otsikko">Anna palautetta</h1>
+            <p class="lomake-esittely">Kerro, millaisista harjoitusvinkeistä olisi sinulle eniten hyötyä. Tämä lomake on harjoitustyö: vastauksia ei lähetetä eikä tallenneta.</p>
+
+            <form id="palaute-lomake">
+                <div class="kentta">
+                    <label for="nimi">Nimi <span aria-hidden="true">*</span></label>
+                    <input id="nimi" name="nimi" type="text" autocomplete="name" required>
+                </div>
+
+                <div class="kentta">
+                    <label for="sahkoposti">Sähköposti <span aria-hidden="true">*</span></label>
+                    <input id="sahkoposti" name="sahkoposti" type="email" autocomplete="email" required aria-describedby="sahkoposti-ohje">
+                    <small id="sahkoposti-ohje">Kirjoita sähköpostiosoite muodossa nimi@esimerkki.fi.</small>
+                </div>
+
+                <div class="kentta">
+                    <label for="puhelin">Puhelinnumero (vapaaehtoinen)</label>
+                    <input id="puhelin" name="puhelin" type="tel" autocomplete="tel" pattern="[+]?(358|0)[0-9\s\(\)\-]{6,14}" aria-describedby="puhelin-ohje" placeholder="+358 40 123 4567">
+                    <small id="puhelin-ohje">Käytä suomalaista numeroa, esimerkiksi 040 123 4567 tai +358 40 123 4567.</small>
+                </div>
+
+                <fieldset class="valintaryhma">
+                    <legend>Mistä aiheesta haluaisit lisää vinkkejä? <span aria-hidden="true">*</span></legend>
+                    <label class="valinta"><input type="radio" name="aihe" value="Voimaharjoittelu" required> Voimaharjoittelu</label>
+                    <label class="valinta"><input type="radio" name="aihe" value="Kestävyys"> Kestävyys</label>
+                    <label class="valinta"><input type="radio" name="aihe" value="Liikkuvuus ja palautuminen"> Liikkuvuus ja palautuminen</label>
+                </fieldset>
+
+                <fieldset class="valintaryhma">
+                    <legend>Millaista sisältöä luet mielelläsi?</legend>
+                    <label class="valinta"><input type="checkbox" name="sisalto" value="Tekniikkavinkit"> Tekniikkavinkit</label>
+                    <label class="valinta"><input type="checkbox" name="sisalto" value="Valmiit harjoitusohjelmat"> Valmiit harjoitusohjelmat</label>
+                    <label class="valinta"><input type="checkbox" name="sisalto" value="Palautumisohjeet"> Palautumisohjeet</label>
+                </fieldset>
+
+                <div class="kentta">
+                    <label for="useys">Kuinka usein harjoittelet?</label>
+                    <select id="useys" name="useys" required>
+                        <option value="" selected disabled>Valitse vaihtoehto</option>
+                        <option value="Harvemmin kuin kerran viikossa">Harvemmin kuin kerran viikossa</option>
+                        <option value="1–2 kertaa viikossa">1–2 kertaa viikossa</option>
+                        <option value="3–4 kertaa viikossa">3–4 kertaa viikossa</option>
+                        <option value="5 kertaa viikossa tai useammin">5 kertaa viikossa tai useammin</option>
+                    </select>
+                </div>
+
+                <div class="kentta">
+                    <label for="viesti">Palautteesi <span aria-hidden="true">*</span></label>
+                    <textarea id="viesti" name="viesti" rows="5" required aria-describedby="viesti-ohje"></textarea>
+                    <small id="viesti-ohje">Kirjoita viestisi tähän. Pakolliset kentät on merkitty tähdellä.</small>
+                </div>
+
+                <div class="lomake-painikkeet">
+                    <button class="laheta-painike" type="submit">Näytä palaute</button>
+                    <button class="tyhjenna-painike" type="reset">Tyhjennä lomake</button>
+                </div>
+            </form>
+
+            <section id="vastaus" class="vastaus" aria-live="polite" aria-atomic="true" aria-label="Lomakkeen vastaus"></section>
+        </section>
+    </main>
+    <script src="palaute.js" defer></script>
+</body>
+</html>
