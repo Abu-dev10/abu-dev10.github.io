@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Löydä marjat metsäpolulta pienessä selainpelissä.">
+  <title>Metsäseikkailu — Luontopolku</title>
+  <script>
+    try {
+      if (localStorage.getItem("luontopolku-teema") === "tumma") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) {
+      // Teema toimii myös silloin, kun selaimen tallennustila ei ole käytössä.
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/game.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Luontopolku, etusivu"><span class="brand-mark" aria-hidden="true">✳</span><span>luontopolku</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Avaa valikko</span><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Päänavigaatio">
+      <a href="index.html">Etusivu</a><a href="galleria.html">Galleria</a><a href="peli.html" aria-current="page">Metsäseikkailu</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Vaihda tummaan teemaan" title="Vaihda teemaa"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tumma tila</span></button>
+  </header>
+  <main id="sisalto" class="page-main">
+    <section class="page-heading section-wrap">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Pieni seikkailu selaimessa</p>
+      <h1>Metsän <em>aarrejahti.</em></h1>
+      <p class="hero-intro">Löydä kolme marjaa ja väistä kivet. Rauhallinen retki alkaa nyt.</p>
+    </section>
+    <section class="game-layout section-wrap" aria-label="Metsäseikkailupeli">
+      <div class="game-panel">
+        <div class="game-topline"><span class="game-tag">PELAA</span><span class="berry-score">Marjoja <strong id="berry-score">0 / 3</strong></span></div>
+        <div class="game-board" id="game-board" role="grid" aria-label="Metsäpelin pelilauta" tabindex="0"></div>
+        <p class="game-status" id="game-status" role="status" aria-live="polite">Etsi marjat nuolinäppäimillä tai alla olevilla painikkeilla.</p>
+        <div class="d-pad" aria-label="Liikkumispainikkeet">
+          <span></span><button type="button" data-move="up" aria-label="Liiku ylös">↑</button><span></span>
+          <button type="button" data-move="left" aria-label="Liiku vasemmalle">←</button><button type="button" data-move="down" aria-label="Liiku alas">↓</button><button type="button" data-move="right" aria-label="Liiku oikealle">→</button>
+        </div>
+        <button class="button button-dark game-restart" type="button">Aloita uusi retki <span aria-hidden="true">↻</span></button>
+      </div>
+      <aside class="game-instructions">
+        <p class="eyebrow">Näin pelaat</p>
+        <h2>Seuraa polkua.<br><em>Löydä marjat.</em></h2>
+        <p>Liiku ruudukossa ja kerää kaikki kolme marjaa. Kivet pysäyttävät kulkusi, mutta voit kiertää ne.</p>
+        <div class="instruction-key"><span class="key-icon" aria-hidden="true">⌨</span><span><strong>Näppäimistö</strong><br>Nuolinäppäimet tai WASD</span></div>
+        <div class="instruction-key"><span class="key-icon" aria-hidden="true">☝</span><span><strong>Kosketus</strong><br>Käytä pelilaudan painikkeita</span></div>
+        <p class="game-footnote">Jokainen retki on vähän erilainen. Onnea matkaan!</p>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand brand-small" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span>luontopolku</a><p>Tehty uteliaille kulkijoille <span aria-hidden="true">·</span> 2026</p></footer>
+</body>
+</html>
