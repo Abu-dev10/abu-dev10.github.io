@@ -69,6 +69,13 @@ a:focus-visible {
     font-size: 1.15rem;
     font-weight: 800;
     text-decoration: none;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.brand:hover,
+.brand:focus-visible {
+    color: var(--lime);
+    transform: translateY(-2px);
 }
 
 .nav-otsikko {
@@ -97,16 +104,32 @@ a:focus-visible {
     font-size: 0.92rem;
     text-decoration: none;
     border-radius: 9px;
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
 }
 
-.navigaatio a:not(.brand):hover {
+.navigaatio a:not(.brand):hover,
+.navigaatio a:not(.brand):focus-visible,
+.navigaatio a:not(.brand):active {
     color: var(--green-dark);
     background: var(--lime);
+    transform: translateX(5px);
+    box-shadow: 0 5px 12px rgb(215 237 155 / 18%);
 }
 
 .navigaatio i {
     width: 18px;
     text-align: center;
+    transition: transform 180ms ease;
+}
+
+.navigaatio a:not(.brand):hover i,
+.navigaatio a:not(.brand):focus-visible i,
+.navigaatio a:not(.brand):active i {
+    transform: rotate(-8deg) scale(1.12);
 }
 
 .otsikko {
@@ -125,10 +148,12 @@ a:focus-visible {
     background-position: center;
     background-size: cover;
     border-radius: 14px;
+    animation: header-reveal 900ms ease-out both;
 }
 
 .hero-teksti {
     max-width: 620px;
+    animation: text-rise 850ms 180ms ease-out both;
 }
 
 .eyebrow {
@@ -161,6 +186,25 @@ a:focus-visible {
     font-weight: 750;
     text-decoration: none;
     border-radius: 7px;
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.hero-linkki:hover,
+.hero-linkki:focus-visible,
+.hero-linkki:active {
+    background: #ecf8bd;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 18px rgb(8 31 23 / 28%);
+}
+
+.hero-linkki span {
+    transition: transform 180ms ease;
+}
+
+.hero-linkki:hover span,
+.hero-linkki:focus-visible span,
+.hero-linkki:active span {
+    transform: translateX(5px);
 }
 
 .kortit {
@@ -196,6 +240,13 @@ a:focus-visible {
     border: 1px solid var(--line);
     border-radius: 12px;
     box-shadow: 0 4px 14px rgb(22 75 56 / 6%);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.kortti:focus-visible {
+    border-color: #e08b36;
+    outline: 3px solid #e08b36;
+    outline-offset: 3px;
 }
 
 .korttikuva {
@@ -204,7 +255,68 @@ a:focus-visible {
     height: 145px;
     object-fit: cover;
     object-position: center;
+    transition:
+        transform 420ms cubic-bezier(.2,.65,.35,1),
+        filter 420ms ease,
+        clip-path 420ms ease;
 }
+
+.kortti1 .korttikuva,
+.kortti5 .korttikuva { filter: saturate(.78); }
+.kortti2 .korttikuva { transform-origin: 50% 85%; }
+.kortti3 .korttikuva { filter: sepia(.12); }
+.kortti4 .korttikuva { clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.kortti6 .korttikuva { transform-origin: 50% 100%; }
+.kortti7 .korttikuva,
+.kortti8 .korttikuva,
+.kortti9 .korttikuva { filter: grayscale(.85) contrast(.92); }
+.kortti10 .korttikuva { transform-origin: 85% 50%; }
+.kortti11 .korttikuva { filter: blur(.15px) saturate(.75); }
+.kortti12 .korttikuva { transform-origin: 50% 100%; }
+
+.kortti:has(.korttikuva):hover,
+.kortti:has(.korttikuva):focus-visible,
+.kortti:has(.korttikuva):active {
+    box-shadow: 0 12px 28px rgb(22 75 56 / 14%);
+    border-color: #abc09c;
+}
+
+.kortti1:hover .korttikuva,
+.kortti1:focus-visible .korttikuva,
+.kortti1:active .korttikuva { transform: scale(1.09) rotate(-1deg); filter: saturate(1.12); }
+.kortti2:hover .korttikuva,
+.kortti2:focus-visible .korttikuva,
+.kortti2:active .korttikuva { transform: scale(1.12) translateY(-5px); }
+.kortti3:hover .korttikuva,
+.kortti3:focus-visible .korttikuva,
+.kortti3:active .korttikuva { transform: scale(.96) rotate(3deg); filter: sepia(0) brightness(1.06); }
+.kortti4:hover .korttikuva,
+.kortti4:focus-visible .korttikuva,
+.kortti4:active .korttikuva { clip-path: polygon(0 0, 100% 8%, 100% 92%, 0 100%); transform: scale(1.05); }
+.kortti5:hover .korttikuva,
+.kortti5:focus-visible .korttikuva,
+.kortti5:active .korttikuva { transform: translateX(10px) scale(1.06); filter: saturate(1.15); }
+.kortti6:hover .korttikuva,
+.kortti6:focus-visible .korttikuva,
+.kortti6:active .korttikuva { transform: scale(1.12) skewY(-2deg); }
+.kortti7:hover .korttikuva,
+.kortti7:focus-visible .korttikuva,
+.kortti7:active .korttikuva { transform: scale(1.08) translateX(5px); filter: grayscale(0) contrast(1.05); }
+.kortti8:hover .korttikuva,
+.kortti8:focus-visible .korttikuva,
+.kortti8:active .korttikuva { transform: scale(1.12) rotate(2deg); filter: grayscale(0) saturate(1.15); }
+.kortti9:hover .korttikuva,
+.kortti9:focus-visible .korttikuva,
+.kortti9:active .korttikuva { transform: scale(1.07) translateY(-7px); filter: grayscale(0) brightness(1.08); }
+.kortti10:hover .korttikuva,
+.kortti10:focus-visible .korttikuva,
+.kortti10:active .korttikuva { transform: perspective(500px) rotateY(-12deg) scale(1.05); }
+.kortti11:hover .korttikuva,
+.kortti11:focus-visible .korttikuva,
+.kortti11:active .korttikuva { transform: scale(1.1); filter: blur(0) saturate(1.15); }
+.kortti12:hover .korttikuva,
+.kortti12:focus-visible .korttikuva,
+.kortti12:active .korttikuva { transform: scale(.94) translateY(5px); filter: brightness(1.08) saturate(.8); }
 
 .korttisisalto {
     padding: 14px;
@@ -268,6 +380,8 @@ a:focus-visible {
     height: 100%;
     object-fit: cover;
     opacity: 0.45;
+    transform: scale(1.04);
+    animation: promo-drift 8s ease-in-out infinite alternate;
 }
 
 .mainos-teksti {
@@ -295,10 +409,69 @@ a:focus-visible {
     background: #e8f0e7;
 }
 
+.mainos2::after {
+    position: absolute;
+    right: -35%;
+    bottom: -70px;
+    width: 220px;
+    height: 220px;
+    content: "";
+    background: rgb(215 237 155 / 58%);
+    border-radius: 50%;
+    animation: banner-orbit 7s ease-in-out infinite alternate;
+}
+
+.mainos2 > * {
+    position: relative;
+    z-index: 1;
+}
+
 .mainos2 a {
     margin-top: 12px;
     color: var(--green);
     font-weight: 750;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.mainos2 a:hover,
+.mainos2 a:focus-visible,
+.mainos2 a:active {
+    color: #9a5a1f;
+    transform: translateX(-4px);
+}
+
+@keyframes header-reveal {
+    from {
+        background-position: 58% center;
+        filter: brightness(.78);
+    }
+    to {
+        background-position: center;
+        filter: brightness(1);
+    }
+}
+
+@keyframes text-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes promo-drift {
+    from { transform: scale(1.04) translateX(-1.5%); }
+    to { transform: scale(1.11) translateX(1.5%); }
+}
+
+@keyframes banner-orbit {
+    from { transform: translate(-8px, 6px) scale(.94); }
+    to { transform: translate(12px, -8px) scale(1.08); }
 }
 
 @media (min-width: 600px) and (max-width: 900px) {
@@ -427,5 +600,13 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
